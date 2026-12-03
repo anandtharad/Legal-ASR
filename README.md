@@ -9,6 +9,16 @@ them with three ASR models, aligns them to the transcripts, builds a corrected
 training text for every span, filters and splits the result by case, and trains a
 small NeMo adapter on it.
 
+The transcripts are clean, not verbatim. Fillers and repetitions are removed, and interruptions
+are tidied into ordinary turns. When one speaker cuts in on another for a second or so, the
+transcript usually finishes the first speaker's sentence and only then gives the interruption as
+its own turn, so its word order is not always the order in which things were said. That rules out
+forced alignment, which assumes the text matches the audio word for word and in order. Instead the
+pipeline matches runs of words and keeps only the spans whose text agrees with their stretch of
+transcript.
+
+The full write-up is the [report on Notion](https://app.notion.com/p/42bc30ca419281f39d30dd9897e0d613).
+
 | output | where |
 |---|---|
 | curated dataset | [AnandTharad/Legal-ASR](https://huggingface.co/datasets/AnandTharad/Legal-ASR) on Hugging Face |
@@ -155,7 +165,7 @@ keeps the full set's mix of clean and harder spans.
 default the training kernel ignores when it is given a span list -- the
 span counts in its `subset` field say which set a run trained on.
 
-The split is by **case group**, not by hearing. 14 of the 24 hearings belong
+The split is by **case group**, not by hearing. 16 of the 24 hearings belong
 to a case heard over several days, and those days share the bench, the
 advocates, the party names and the statutes cited. A split by hearing would
 put the same case in train and test and measure memorisation. Test therefore
@@ -250,34 +260,57 @@ forms of address and one-line replies, and smallest on long arguments.
 - **Indian names and places**, in part: "assamsan kelagu san gramper is shed" became
   "assam san kalagu sangram pariesha" (reference: assam sankhya lago sangram parishad).
 
-**What it still gets wrong**
+**Where the remaining errors come from**
 
-- **"My lord" said fast.** The model often writes it as one word ("malod", "mylod": 101 times),
-  the way BODHAN wrote it in the text it was trained on. This is now its largest single error
-  (the word "lord" is wrong in 101 of 185 places). Step 2.5 now repairs these spellings in the
-  targets ([`repair.py`](sc_asr/stage_2_curate/step_5_targets/repair.py)), so a model trained on
-  the current targets learns "my lord".
-- **Names it never heard in training.** The test cases are held out, so their proper nouns
-  are new. "Assam" (141 times in the test set) was fixed 25 times but broken 29 times, into
-  "assamp", "asam", "a sam" or "ssim"; the character-level output sometimes garbles rare
-  words that the base model spelled correctly ("pulice", "chilllge").
-- **Legal terms that sound alike.** "stay" (a court's order suspending another) is still often
-  heard as "state".
-- **Spelling style.** It switched some British spellings to American ("defence" → "defense").
-- **Section numbers spoken as digits and letters** ("6 a 2 6 a 3") are occasionally re-split.
+82% of the final model's 2 694 test errors are in spans that are not clean, where the reference
+itself is least certain (WER 0.106 there, against 0.039 on clean spans). Aligning every test span
+word by word and sorting the errors by cause:
+
+| cause | errors | share of WER |
+|---|---|---|
+| short function words dropped or swapped (a, the, it, i) | 632 | 1.9 points |
+| near-misses on names and rare words ("assam" → "asam", "sam"; "izhar" → "ishar") | 454 | 1.4 points |
+| "my lord" run together into one word ("mylod", "malot") | 161 | 0.5 points |
+| singular / plural ("lordship" / "lordships") | 55 | 0.2 points |
+| reference wrong, model right | 22+ | 0.1 points |
+
+- **The reference is sometimes the one that is wrong.** The training text is machine-made, so it
+  inherits mistakes the repair step could not catch. Where speech is fast, BODHAN hears "my lord"
+  as real English words ("my lots", "your lawsuits", "malawi", "mullah", "read to a lot"). The
+  repair step never replaces a real word, so these stay in the reference. The final model writes
+  "my lords" and "your lordships" correctly and is still counted wrong at least 22 times.
+- **"My lord" run together** is the largest error the model makes itself. Counsel say it fast and
+  without the "r", so it comes out as one word: "mylod", "malod", "malot". On the 26-minute
+  comparison set BODHAN writes it this way in 9 of its 22 uses, and some of these spellings
+  survived into the training text. Mapping them back to "my lord" would remove 45 errors
+  (WER 0.0808 → 0.0794). Step 2.5 now repairs the known spellings in the targets
+  ([`repair.py`](sc_asr/stage_2_curate/step_5_targets/repair.py)).
+- **Contractions are written both ways.** BODHAN always expands ("i will"); the court transcript
+  contracts ("i'll"). The training text moves between the two depending on which source wins, so
+  the same spoken "I'll" appears as "i will" 256 times and "i'll" 105 times in train. The model
+  learned both and sometimes mixes them into forms that are neither: "i' will", "can' t",
+  "there' is", once "i' willll". The scorer expands every contraction before comparing, so this
+  costs only 4 errors, but it makes the text worse to read. Writing every contraction one way in
+  the training text would remove the ambiguity.
+- **Names it never heard.** The test cases are held out, so their parties and places ("assam",
+  "izhar", "diwan") are new; the model gets close without getting them exactly.
+- **Sound-alike legal terms** ("stay" heard as "state", "accord" as "court") and spelling
+  conventions ("defence" → "defense") make up most of the rest.
+- **A text-cleaning bug:** "communiqué" loses its "é" in the training text ("communiqu"),
+  costing 5 errors.
 
 ### Where general English degrades: LibriSpeech
 
 Every model was run on the same 1 000 LibriSpeech test-clean utterances (the per-utterance outputs
 are in each run's `librispeech/` folder) and compared word by word with the base model:
 
-| model | LibriSpeech WER | × base | utterances worse / better | × base, < 4 s | × base, 4-10 s | deletions | empty outputs | extra errors that are style |
+| model | LibriSpeech WER | × base | utterances worse / better | × base, < 4 s | × base, 4-10 s | deletions | empty outputs | new errors that are style |
 |---|---|---|---|---|---|---|---|---|
 | base | 0.0222 | 1.00 | | | | 33 | 0 | |
-| final adapter, averaged (`wide-adapter`) | 0.0310 | 1.40 | 126 / 35 | 1.54 | 1.34 | 47 | 0 | 18% |
-| clean-subset adapter, best (`clean-adapter`) | 0.0301 | 1.36 | 121 / 39 | 1.38 | 1.35 | 56 | 0 | 27% |
+| final adapter, averaged (`wide-adapter`) | 0.0310 | 1.40 | 126 / 35 | 1.54 | 1.34 | 47 | 0 | 13% |
+| clean-subset adapter, best (`clean-adapter`) | 0.0301 | 1.36 | 121 / 39 | 1.38 | 1.35 | 56 | 0 | 16% |
 | full fine-tune, best (`clean-full-and-peft-lora`) | 0.0550 | 2.48 | 344 / 32 | 2.44 | 2.50 | 77 | 0 | 8% |
-| PEFT LoRA, best (`clean-full-and-peft-lora`) | 0.1464 | 6.60 | 528 / 23 | 5.35 | 7.07 | 946 | 24 | 2% |
+| PEFT LoRA, best (`clean-full-and-peft-lora`) | 0.1464 | 6.60 | 528 / 23 | 5.35 | 7.07 | 946 | 24 | 3% |
 
 - **The adapters lose little, and mostly on short utterances.** About 1 in 8 utterances gets worse
   (126 of 1 000 for the final model), and 839 are unchanged. Utterances under 4 s degrade most
@@ -285,8 +318,8 @@ are in each run's `librispeech/` folder) and compared word by word with the base
 - **Part of it is the court's writing style, not mishearing.** The model learnt the transcripts'
   conventions: "mister" → "mr", "missus" → "mrs", "miss" → "ms", "night" → "tonight", British
   spellings ("color" → "colour", "favorite" → "favourite"), numbers as digits ("too" → "2"),
-  contractions written out ("fellow's" → "fellow has"). This is 18% of the final model's extra
-  errors (27% for the clean-subset adapter); without it the final model is 1.34× the base.
+  contractions written out ("fellow's" → "fellow has"). This is 13% of the final model's new
+  errors (16% for the clean-subset adapter); without it the final model is 1.29× the base.
 - **The rest are ordinary errors on unfamiliar English:** short function words swapped ("this" →
   "the", "and" → "in"), and rare literary names garbled ("montfichet" → "montfiche",
   "chingachgook" → "chingachkok", "beelzebub" → "beel zibub").
@@ -453,9 +486,10 @@ SpecAugment added back it keeps improving for six epochs. Trained this way on al
 - **One run per configuration.** No repeated seeds.
 - **Round 1's adapter and PEFT LoRA ran without SpecAugment,** full fine-tuning
   with it, so the comparison favoured full fine-tuning.
-- **LibriSpeech is the shorter part of test-clean.** Every model is scored on the
-  same 1 000 utterances (all under 10 s), chosen deterministically; long
-  utterances and test-other were not measured.
+- **LibriSpeech covers only its shorter utterances.** To keep each evaluation cheap, every model is
+  scored on the same 1 000 of test-clean's 2 620 utterances. The subset was meant to be spread
+  across all lengths, but `evaluate.py` takes every 2nd utterance by length and stops at 1 000, so
+  it covers only utterances up to 10 s; forgetting on longer speech and test-other is not measured.
 - **Checkpoints are chosen on dev,** so the reported test figure is not always
   the lowest one.
 - **Rounds 1 and 2 differ in data size and label noise at once.**
@@ -469,6 +503,9 @@ SpecAugment added back it keeps improving for six epochs. Trained this way on al
 
 - **Retrain on the repaired targets.** The published model was trained before step 2.5's repair was
   wired in; its largest remaining error (writing "my lord" as one word) comes from that text.
+- **Cleaner training text.** Write every contraction one way, map run-together forms of "my lord"
+  back to two words, catch "my lord" misheard as real words ("lawsuits", "malawi") by checking
+  against the transcript, and keep accented letters ("communiqué").
 - **A small hand-checked test set** (1-2 hours) to turn agreement with machine-made targets into a
   true WER.
 - **Ablation over trainable parameters.** Train the adapter at increasing sizes (dim 32, 64, 128,
