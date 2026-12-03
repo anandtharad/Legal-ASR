@@ -1,0 +1,825 @@
+{
+ "model": "nvidia/stt_en_conformer_ctc_large",
+ "ned_max": 0.02,
+ "epochs_requested": 10,
+ "eval_at": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "budget_min_per_leg": 800.0,
+ "legs_requested": [
+  "lora"
+ ],
+ "lora": {
+  "impl": "nemo",
+  "dim": 64,
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "scope": "encoder",
+  "lr": 0.001
+ },
+ "evals": [
+  {
+   "wer": 0.14175,
+   "errors": 4727,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.09565,
+    "errors": 1202,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "base",
+   "tag": "base",
+   "epoch": 0,
+   "minutes": 2.51
+  },
+  {
+   "wer": 0.08648,
+   "errors": 2884,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.04393,
+    "errors": 552,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch1",
+   "epoch": 1,
+   "minutes": 2.08
+  },
+  {
+   "wer": 0.08345,
+   "errors": 2783,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.03971,
+    "errors": 499,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch2",
+   "epoch": 2,
+   "minutes": 2.08
+  },
+  {
+   "wer": 0.0833,
+   "errors": 2778,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.0413,
+    "errors": 519,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch3",
+   "epoch": 3,
+   "minutes": 2.08
+  },
+  {
+   "wer": 0.08354,
+   "errors": 2786,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.04067,
+    "errors": 511,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch4",
+   "epoch": 4,
+   "minutes": 2.08
+  },
+  {
+   "wer": 0.08291,
+   "errors": 2765,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.04186,
+    "errors": 526,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch5",
+   "epoch": 5,
+   "minutes": 2.08
+  },
+  {
+   "wer": 0.08381,
+   "errors": 2795,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.0421,
+    "errors": 529,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch6",
+   "epoch": 6,
+   "minutes": 2.09
+  },
+  {
+   "wer": 0.0854,
+   "errors": 2848,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.0421,
+    "errors": 529,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch7",
+   "epoch": 7,
+   "minutes": 2.07
+  },
+  {
+   "wer": 0.08534,
+   "errors": 2846,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.04297,
+    "errors": 540,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch8",
+   "epoch": 8,
+   "minutes": 2.08
+  },
+  {
+   "wer": 0.08561,
+   "errors": 2855,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.04337,
+    "errors": 545,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch9",
+   "epoch": 9,
+   "minutes": 2.09
+  },
+  {
+   "wer": 0.086,
+   "errors": 2868,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.04409,
+    "errors": 554,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch10",
+   "epoch": 10,
+   "minutes": 2.07
+  },
+  {
+   "wer": 0.0833,
+   "errors": 2778,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.0413,
+    "errors": 519,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "saved-best",
+   "epoch": 10,
+   "minutes": 2.03
+  },
+  {
+   "wer": 0.08078,
+   "errors": 2694,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.03931,
+    "errors": 494,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "avg-top3",
+   "epoch": 10,
+   "minutes": 2.01
+  }
+ ],
+ "nemo": "3.0.0",
+ "torch": "2.11.0+cu130",
+ "lhotse": "1.33.0",
+ "subset": {
+  "train": {
+   "spans": 18584,
+   "hours": 24.951
+  },
+  "dev": {
+   "spans": 900,
+   "hours": 1.302
+  },
+  "test": {
+   "spans": 2176,
+   "hours": 3.143
+  }
+ },
+ "wall_minutes": 334.2,
+ "val_wer_normalised": true,
+ "val_wer_hook": "editdistance",
+ "librispeech": {
+  "url": "https://openslr.trmal.net/resources/12/test-clean.tar.gz",
+  "utterances": 1000,
+  "hours": 1.405
+ },
+ "ls_evals": [
+  {
+   "leg": "base",
+   "tag": "base",
+   "epoch": 0,
+   "wer_loose": 0.02312,
+   "wer_scoring": 0.02217,
+   "errors_loose": 324,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38
+  },
+  {
+   "leg": "lora",
+   "tag": "epoch1",
+   "epoch": 1,
+   "wer_loose": 0.03033,
+   "wer_scoring": 0.02827,
+   "errors_loose": 425,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38,
+   "x_base": 1.312
+  },
+  {
+   "leg": "lora",
+   "tag": "epoch2",
+   "epoch": 2,
+   "wer_loose": 0.03476,
+   "wer_scoring": 0.03124,
+   "errors_loose": 487,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38,
+   "x_base": 1.503
+  },
+  {
+   "leg": "lora",
+   "tag": "epoch3",
+   "epoch": 3,
+   "wer_loose": 0.0354,
+   "wer_scoring": 0.03096,
+   "errors_loose": 496,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38,
+   "x_base": 1.531
+  },
+  {
+   "leg": "lora",
+   "tag": "epoch4",
+   "epoch": 4,
+   "wer_loose": 0.03604,
+   "wer_scoring": 0.03202,
+   "errors_loose": 505,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38,
+   "x_base": 1.559
+  },
+  {
+   "leg": "lora",
+   "tag": "epoch5",
+   "epoch": 5,
+   "wer_loose": 0.03733,
+   "wer_scoring": 0.03365,
+   "errors_loose": 523,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38,
+   "x_base": 1.615
+  },
+  {
+   "leg": "lora",
+   "tag": "epoch6",
+   "epoch": 6,
+   "wer_loose": 0.03747,
+   "wer_scoring": 0.03287,
+   "errors_loose": 525,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38,
+   "x_base": 1.621
+  },
+  {
+   "leg": "lora",
+   "tag": "epoch7",
+   "epoch": 7,
+   "wer_loose": 0.03683,
+   "wer_scoring": 0.03294,
+   "errors_loose": 516,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38,
+   "x_base": 1.593
+  },
+  {
+   "leg": "lora",
+   "tag": "epoch8",
+   "epoch": 8,
+   "wer_loose": 0.03761,
+   "wer_scoring": 0.03443,
+   "errors_loose": 527,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38,
+   "x_base": 1.627
+  },
+  {
+   "leg": "lora",
+   "tag": "epoch9",
+   "epoch": 9,
+   "wer_loose": 0.03832,
+   "wer_scoring": 0.03521,
+   "errors_loose": 537,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38,
+   "x_base": 1.657
+  },
+  {
+   "leg": "lora",
+   "tag": "epoch10",
+   "epoch": 10,
+   "wer_loose": 0.03911,
+   "wer_scoring": 0.03564,
+   "errors_loose": 548,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38,
+   "x_base": 1.692
+  },
+  {
+   "leg": "lora",
+   "tag": "saved-best",
+   "epoch": 10,
+   "wer_loose": 0.0354,
+   "wer_scoring": 0.03096,
+   "errors_loose": 496,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38,
+   "x_base": 1.531
+  },
+  {
+   "leg": "lora",
+   "tag": "avg-top3",
+   "epoch": 10,
+   "wer_loose": 0.03511,
+   "wer_scoring": 0.03096,
+   "errors_loose": 492,
+   "ref_words": 14012,
+   "utterances": 1000,
+   "empty_hyps": 0,
+   "minutes": 0.38,
+   "x_base": 1.519
+  }
+ ],
+ "base_wer": 0.14175,
+ "bucketing": {
+  "failed": "'NoneType' object has no attribute 'global_step'"
+ },
+ "timing": {
+  "sec_per_step": 0.5,
+  "steps_per_epoch_full": 9292,
+  "projected_minutes_full": 774.3,
+  "flat_batch": 2,
+  "p90_clip_s": 10.4
+ },
+ "subsampled": null,
+ "epochs": [
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 1,
+   "epochs_total": 10,
+   "minutes": 26.29,
+   "global_step": 2323,
+   "val_wer": 0.087294,
+   "val_loss": 10.465499,
+   "train_loss": 32.474499,
+   "lr": 0.000977,
+   "best_val_wer": 0.087294,
+   "improved": true,
+   "delta_vs_prev": null,
+   "delta_vs_base": -0.056166,
+   "metrics": {
+    "train_loss": 32.474499,
+    "learning_rate": 0.000977,
+    "global_step": 2323.0,
+    "training_batch_wer": 0.125,
+    "val_loss": 10.465499,
+    "val_wer": 0.087294
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2508.4/8157G free  /tmp 2508.4/8157G free  / 2508.4/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 1,
+   "test_wer": 0.09046,
+   "val_wer": 0.087294,
+   "delta_vs_base": -0.053
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 2,
+   "epochs_total": 10,
+   "minutes": 25.79,
+   "global_step": 4646,
+   "val_wer": 0.084661,
+   "val_loss": 10.16223,
+   "train_loss": 5.783191,
+   "lr": 0.000908,
+   "best_val_wer": 0.084661,
+   "improved": true,
+   "delta_vs_prev": -0.002633,
+   "delta_vs_base": -0.058799,
+   "metrics": {
+    "train_loss": 5.783191,
+    "learning_rate": 0.000908,
+    "global_step": 4646.0,
+    "training_batch_wer": 0.266667,
+    "val_loss": 10.16223,
+    "val_wer": 0.084661
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2507.9/8157G free  /tmp 2507.9/8157G free  / 2507.9/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 2,
+   "test_wer": 0.08611,
+   "val_wer": 0.084661,
+   "delta_vs_base": -0.05735
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 3,
+   "epochs_total": 10,
+   "minutes": 25.75,
+   "global_step": 6969,
+   "val_wer": 0.081405,
+   "val_loss": 10.651627,
+   "train_loss": 4.554969,
+   "lr": 0.000798,
+   "best_val_wer": 0.081405,
+   "improved": true,
+   "delta_vs_prev": -0.003256,
+   "delta_vs_base": -0.062055,
+   "metrics": {
+    "train_loss": 4.554969,
+    "learning_rate": 0.000798,
+    "global_step": 6969.0,
+    "training_batch_wer": 0.2,
+    "val_loss": 10.651627,
+    "val_wer": 0.081405
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2507.5/8157G free  /tmp 2507.5/8157G free  / 2507.5/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 3,
+   "test_wer": 0.08587,
+   "val_wer": 0.081405,
+   "delta_vs_base": -0.05759
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 4,
+   "epochs_total": 10,
+   "minutes": 25.81,
+   "global_step": 9292,
+   "val_wer": 0.082375,
+   "val_loss": 11.624959,
+   "train_loss": 4.616364,
+   "lr": 0.000659,
+   "best_val_wer": 0.081405,
+   "improved": false,
+   "delta_vs_prev": 0.00097,
+   "delta_vs_base": -0.061085,
+   "metrics": {
+    "train_loss": 4.616364,
+    "learning_rate": 0.000659,
+    "global_step": 9292.0,
+    "training_batch_wer": 0.2,
+    "val_loss": 11.624959,
+    "val_wer": 0.082375
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2507.0/8157G free  /tmp 2507.0/8157G free  / 2507.0/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 4,
+   "test_wer": 0.08599,
+   "val_wer": 0.082375,
+   "delta_vs_base": -0.05747
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 5,
+   "epochs_total": 10,
+   "minutes": 25.93,
+   "global_step": 11615,
+   "val_wer": 0.081821,
+   "val_loss": 12.255524,
+   "train_loss": 2.314813,
+   "lr": 0.000504,
+   "best_val_wer": 0.081405,
+   "improved": false,
+   "delta_vs_prev": -0.000554,
+   "delta_vs_base": -0.061639,
+   "metrics": {
+    "train_loss": 2.314813,
+    "learning_rate": 0.000504,
+    "global_step": 11615.0,
+    "training_batch_wer": 0.233333,
+    "val_loss": 12.255524,
+    "val_wer": 0.081821
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2507.0/8157G free  /tmp 2507.0/8157G free  / 2507.0/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 5,
+   "test_wer": 0.08566,
+   "val_wer": 0.081821,
+   "delta_vs_base": -0.0578
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 6,
+   "epochs_total": 10,
+   "minutes": 25.86,
+   "global_step": 13938,
+   "val_wer": 0.082998,
+   "val_loss": 13.141976,
+   "train_loss": 1.287002,
+   "lr": 0.000349,
+   "best_val_wer": 0.081405,
+   "improved": false,
+   "delta_vs_prev": 0.001177,
+   "delta_vs_base": -0.060462,
+   "metrics": {
+    "train_loss": 1.287002,
+    "learning_rate": 0.000349,
+    "global_step": 13938.0,
+    "training_batch_wer": 0.2,
+    "val_loss": 13.141976,
+    "val_wer": 0.082998
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2507.0/8157G free  /tmp 2507.0/8157G free  / 2507.0/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 6,
+   "test_wer": 0.08608,
+   "val_wer": 0.082998,
+   "delta_vs_base": -0.05738
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 7,
+   "epochs_total": 10,
+   "minutes": 25.88,
+   "global_step": 16261,
+   "val_wer": 0.084523,
+   "val_loss": 14.479246,
+   "train_loss": 0.734985,
+   "lr": 0.000209,
+   "best_val_wer": 0.081405,
+   "improved": false,
+   "delta_vs_prev": 0.001525,
+   "delta_vs_base": -0.058937,
+   "metrics": {
+    "train_loss": 0.734985,
+    "learning_rate": 0.000209,
+    "global_step": 16261.0,
+    "training_batch_wer": 0.133333,
+    "val_loss": 14.479246,
+    "val_wer": 0.084523
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2507.0/8157G free  /tmp 2507.0/8157G free  / 2507.0/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 7,
+   "test_wer": 0.08743,
+   "val_wer": 0.084523,
+   "delta_vs_base": -0.05603
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 8,
+   "epochs_total": 10,
+   "minutes": 25.66,
+   "global_step": 18584,
+   "val_wer": 0.086324,
+   "val_loss": 15.264306,
+   "train_loss": 0.454464,
+   "lr": 9.7e-05,
+   "best_val_wer": 0.081405,
+   "improved": false,
+   "delta_vs_prev": 0.001801,
+   "delta_vs_base": -0.057136,
+   "metrics": {
+    "train_loss": 0.454464,
+    "learning_rate": 9.7e-05,
+    "global_step": 18584.0,
+    "training_batch_wer": 0.133333,
+    "val_loss": 15.264306,
+    "val_wer": 0.086324
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2507.0/8157G free  /tmp 2507.0/8157G free  / 2507.0/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 8,
+   "test_wer": 0.08752,
+   "val_wer": 0.086324,
+   "delta_vs_base": -0.05594
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 9,
+   "epochs_total": 10,
+   "minutes": 25.71,
+   "global_step": 20907,
+   "val_wer": 0.086878,
+   "val_loss": 15.996573,
+   "train_loss": 0.369337,
+   "lr": 2.6e-05,
+   "best_val_wer": 0.081405,
+   "improved": false,
+   "delta_vs_prev": 0.000554,
+   "delta_vs_base": -0.056582,
+   "metrics": {
+    "train_loss": 0.369337,
+    "learning_rate": 2.6e-05,
+    "global_step": 20907.0,
+    "training_batch_wer": 0.166667,
+    "val_loss": 15.996573,
+    "val_wer": 0.086878
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2507.0/8157G free  /tmp 2507.0/8157G free  / 2507.0/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 9,
+   "test_wer": 0.08773,
+   "val_wer": 0.086878,
+   "delta_vs_base": -0.05573
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 10,
+   "epochs_total": 10,
+   "minutes": 25.78,
+   "global_step": 23230,
+   "val_wer": 0.08674,
+   "val_loss": 16.363152,
+   "train_loss": 0.314323,
+   "lr": 1e-06,
+   "best_val_wer": 0.081405,
+   "improved": false,
+   "delta_vs_prev": -0.000138,
+   "delta_vs_base": -0.05672,
+   "metrics": {
+    "train_loss": 0.314323,
+    "learning_rate": 1e-06,
+    "global_step": 23230.0,
+    "training_batch_wer": 0.133333,
+    "val_loss": 16.363152,
+    "val_wer": 0.08674
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2507.0/8157G free  /tmp 2507.0/8157G free  / 2507.0/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 10,
+   "test_wer": 0.08842,
+   "val_wer": 0.08674,
+   "delta_vs_base": -0.05504
+  }
+ ],
+ "epoch_minutes": {
+  "lora": [
+   26.29,
+   25.79,
+   25.75,
+   25.81,
+   25.93,
+   25.86,
+   25.88,
+   25.66,
+   25.71,
+   25.78
+  ]
+ },
+ "legs": {
+  "lora": {
+   "minutes": 283.9,
+   "checkpoint": "/kaggle/working/clean_run/run-lora/model.nemo",
+   "lr": 0.001,
+   "lora": {
+    "trainable": 1198080,
+    "total": 122699393,
+    "pct": 0.9764,
+    "modules": 18,
+    "impl": "nemo",
+    "dim": 64,
+    "targets": [
+     "court"
+    ]
+   },
+   "averaged": {
+    "n": 3,
+    "files": [
+     "epoch=2-val_wer=0.0814.ckpt",
+     "epoch=4-val_wer=0.0818.ckpt",
+     "epoch=3-val_wer=0.0824.ckpt"
+    ],
+    "val_wer": [
+     0.08141,
+     0.08182,
+     0.08237
+    ],
+    "path": "/kaggle/working/clean_run/run-lora/model-avg.nemo"
+   }
+  }
+ }
+}

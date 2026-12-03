@@ -1,0 +1,39 @@
+{
+ "hearings": [
+  "118052024_2024-03-15",
+  "161132009_2023-12-12",
+  "2024042484-3"
+ ],
+ "minutes_per_hearing": 12.0,
+ "spans": 265,
+ "spans_with_window": 218,
+ "speech_minutes": 26.2,
+ "realtime_factor_t4": {
+  "hima": 24.9,
+  "gnani": 9.1,
+  "bodhan": 18.2,
+  "whisper": 14.7,
+  "maya": 9.3,
+  "parakeet": 17.0,
+  "granite": 2.6
+ },
+ "wer_spans_with_window": {
+  "hima": 0.281,
+  "granite": 0.249,
+  "bodhan": 0.272,
+  "whisper": 0.252,
+  "maya": 0.41,
+  "parakeet": 0.408,
+  "gnani": 0.247
+ },
+ "wer_all_spans": {
+  "hima": 0.78,
+  "granite": 0.769,
+  "bodhan": 0.777,
+  "whisper": 0.771,
+  "maya": 0.819,
+  "parakeet": 0.819,
+  "gnani": 0.769
+ },
+ "scoring": "textnorm.scoring on both sides; reference = the span's transcript window"
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="900" height="430" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker>
+  </defs>
+  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">segment.py: one hearing's wav to speech spans</text>
+
+  <!-- step boxes -->
+  <g fill="#eef4fb" stroke="#4a78b0" stroke-width="1.5">
+    <rect x="30" y="60" width="190" height="70" rx="8"/>
+    <rect x="250" y="60" width="190" height="70" rx="8"/>
+    <rect x="470" y="60" width="190" height="70" rx="8"/>
+    <rect x="690" y="60" width="180" height="70" rx="8"/>
+  </g>
+  <g fill="#222" text-anchor="middle">
+    <text x="125" y="88" font-weight="bold">1. read the wav</text>
+    <text x="125" y="110">16 kHz mono, from prep.py</text>
+    <text x="345" y="88" font-weight="bold">2. Silero VAD</text>
+    <text x="345" y="110">speech regions</text>
+    <text x="565" y="88" font-weight="bold">3. quiet level</text>
+    <text x="565" y="110">quiet_floor_db()</text>
+    <text x="780" y="88" font-weight="bold">4. per region</text>
+    <text x="780" y="110">split_long()</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="220" y1="95" x2="248" y2="95"/>
+    <line x1="440" y1="95" x2="468" y2="95"/>
+    <line x1="660" y1="95" x2="688" y2="95"/>
+  </g>
+
+  <!-- timeline illustration -->
+  <text x="30" y="175" font-weight="bold" fill="#222">What the VAD returns (illustration, one minute of audio)</text>
+  <rect x="30" y="190" width="840" height="34" fill="#f5f5f5" stroke="#bbb"/>
+  <g fill="#7fb07f">
+    <rect x="50" y="192" width="90" height="30"/>
+    <rect x="160" y="192" width="140" height="30"/>
+    <rect x="320" y="192" width="420" height="30"/>
+    <rect x="760" y="192" width="40" height="30"/>
+  </g>
+  <g font-size="12" fill="#222" text-anchor="middle">
+    <text x="95" y="212">6 s</text>
+    <text x="230" y="212">10 s</text>
+    <text x="530" y="212">33 s region (over 20 s)</text>
+    <text x="780" y="212">2.5 s</text>
+  </g>
+  <text x="30" y="243" font-size="12" fill="#555">Green = speech region. Pauses shorter than 300 ms stay inside a region; each region is padded by 120 ms.</text>
+
+  <!-- decisions -->
+  <g fill="#fdf6e3" stroke="#b58900" stroke-width="1.5">
+    <rect x="30" y="270" width="260" height="130" rx="8"/>
+    <rect x="320" y="270" width="260" height="130" rx="8"/>
+    <rect x="610" y="270" width="260" height="130" rx="8"/>
+  </g>
+  <g fill="#222">
+    <text x="45" y="295" font-weight="bold">Region of 1-20 s</text>
+    <text x="45" y="320">kept whole, as one span.</text>
+    <text x="45" y="342">Most regions are like this.</text>
+    <text x="335" y="295" font-weight="bold">Region over 20 s</text>
+    <text x="335" y="320">cut at pauses into pieces of</text>
+    <text x="335" y="342">about 15 s, none over 20 s</text>
+    <text x="335" y="364">(see segment_split.svg).</text>
+    <text x="625" y="295" font-weight="bold">Piece under 1 s</text>
+    <text x="625" y="320">dropped: too short to hold</text>
+    <text x="625" y="342">a useful sentence.</text>
+  </g>
+  <text x="30" y="422" font-size="13" fill="#222">Output: spans/&lt;hearing&gt;.json, a list of {span_id, hearing_id, start_s, end_s}, numbered in time order.</text>
+</svg>

@@ -1,0 +1,11 @@
+{
+ "trainable": 1198080,
+ "total": 122699393,
+ "pct": 0.9764,
+ "modules": 18,
+ "impl": "nemo",
+ "dim": 64,
+ "targets": [
+  "court"
+ ]
+}

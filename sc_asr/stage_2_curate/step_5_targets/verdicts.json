@@ -1,0 +1,57 @@
+{
+  "_README": [
+    "Human verdicts on specific disagreements, from the review of the",
+    "deferral queue. Each entry decides ONE pair and nothing else.",
+    "",
+    "A verdict is NOT a find-and-replace over the corpus. It fires only",
+    "where the spine says `spine` AND the court transcript says",
+    "`transcript` at the same aligned position. Everywhere else both words",
+    "are left exactly as they are -- so `governor` keeps its 135 honest",
+    "uses and only the positions where the court wrote `government`",
+    "against it are touched.",
+    "",
+    "verdict:",
+    "  transcript -- apply the court's word",
+    "  spine      -- keep bodhan's word, resolved (no longer deferred)",
+    "  whisper    -- apply the court's word ONLY where whisper has it at",
+    "                this position too; otherwise keep the spine. For",
+    "                pairs that are real sometimes and wrong sometimes.",
+    "when:",
+    "  after:<w>  -- the spine token immediately before must be <w>"
+  ],
+
+  "verdicts": [
+    {"spine": "s", "transcript": "is", "verdict": "transcript",
+     "note": "bare `s` expands; an existing `it's`/`that's` is kept by the contraction rule, not by this"},
+    {"spine": "m", "transcript": "am", "verdict": "transcript", "when": "after:i",
+     "note": "only in `i m`; a bare `m` elsewhere is not an auxiliary"},
+
+    {"spine": "minutes", "transcript": "my lords", "verdict": "transcript",
+     "note": "vocative address to the bench; see the safety check in the report"},
+    {"spine": "council", "transcript": "counsel", "verdict": "transcript",
+     "note": "counsel 167 / council 127 in the transcripts, and the sense here is always the advocate"},
+    {"spine": "red", "transcript": "read", "verdict": "transcript"},
+    {"spine": "set", "transcript": "said", "verdict": "transcript"},
+    {"spine": "tax", "transcript": "taxed", "verdict": "transcript"},
+    {"spine": "has", "transcript": "is", "verdict": "transcript"},
+    {"spine": "alright", "transcript": "all right", "verdict": "transcript",
+     "note": "the corpus is split 78 alright / 68 all right -- see the flag in the report"},
+    {"spine": "repetition", "transcript": "writ petition", "verdict": "transcript",
+     "note": "writ petition 67 as a bigram; position-gated, never global"},
+    {"spine": "governor", "transcript": "government", "verdict": "transcript",
+     "note": "position-gated; `the governor` keeps its 135 uses untouched"},
+    {"spine": "governors", "transcript": "the governor's", "verdict": "transcript",
+     "note": "possessive, taken from the court"},
+
+    {"spine": "will", "transcript": "would", "verdict": "whisper",
+     "note": "both are real here; whisper decides this position"},
+
+    {"spine": "asked", "transcript": "ask", "verdict": "spine"},
+    {"spine": "that", "transcript": "the", "verdict": "spine"},
+    {"spine": "lordship", "transcript": "your lordships", "verdict": "spine"},
+    {"spine": "check", "transcript": "cheque", "verdict": "spine"},
+    {"spine": "checks", "transcript": "cheques", "verdict": "spine"},
+    {"spine": "five", "transcript": "v", "verdict": "spine",
+     "note": "roman numeral; the general roman rule also covers this"}
+  ]
+}

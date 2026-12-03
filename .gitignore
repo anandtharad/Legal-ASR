@@ -1,0 +1,23 @@
+# Only these top-level paths belong in the repo; data, runs/ and the NeMo
+# clone (./NeMo) stay out.
+/*
+!/.gitignore
+!/README.md
+!/pyproject.toml
+!/sc_asr
+!/results
+
+__pycache__/
+*.egg-info/
+*.py[cod]
+*.ckpt
+*.nemo
+*.wav
+*.flac
+*.mp3
+*.log
+
+# Credentials never belong here.
+*token*
+*.pem
+.env

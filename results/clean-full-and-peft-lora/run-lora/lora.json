@@ -1,0 +1,18 @@
+{
+ "trainable": 9191424,
+ "total": 130692737,
+ "pct": 7.0328,
+ "modules": 326,
+ "impl": "peft",
+ "dim": null,
+ "targets": [
+  "linear1",
+  "linear2",
+  "linear_k",
+  "linear_out",
+  "linear_pos",
+  "linear_q",
+  "linear_v",
+  "out"
+ ]
+}

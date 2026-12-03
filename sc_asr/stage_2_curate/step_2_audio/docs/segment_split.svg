@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="900" height="600" fill="#ffffff"/>
+<text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">split_long(): cutting a 33 s region (worked example)</text>
+<text x="40" y="60" font-weight="bold" fill="#222">1. How many pieces?</text>
+<text x="40" y="80" fill="#222">ceil(33 / 15) = 3 pieces of 11 s (the target); ceil(33 / 20) = 2 is the fewest allowed. Start with 3.</text>
+<rect x="40.0" y="120" width="825.0" height="40" fill="#7fb07f" stroke="#4d7f4d"/>
+<line x1="40.0" y1="160" x2="40.0" y2="166" stroke="#555"/><text x="40.0" y="180" text-anchor="middle" font-size="11" fill="#555">0 s</text>
+<line x1="115.0" y1="160" x2="115.0" y2="166" stroke="#555"/><text x="115.0" y="180" text-anchor="middle" font-size="11" fill="#555">3 s</text>
+<line x1="190.0" y1="160" x2="190.0" y2="166" stroke="#555"/><text x="190.0" y="180" text-anchor="middle" font-size="11" fill="#555">6 s</text>
+<line x1="265.0" y1="160" x2="265.0" y2="166" stroke="#555"/><text x="265.0" y="180" text-anchor="middle" font-size="11" fill="#555">9 s</text>
+<line x1="340.0" y1="160" x2="340.0" y2="166" stroke="#555"/><text x="340.0" y="180" text-anchor="middle" font-size="11" fill="#555">12 s</text>
+<line x1="415.0" y1="160" x2="415.0" y2="166" stroke="#555"/><text x="415.0" y="180" text-anchor="middle" font-size="11" fill="#555">15 s</text>
+<line x1="490.0" y1="160" x2="490.0" y2="166" stroke="#555"/><text x="490.0" y="180" text-anchor="middle" font-size="11" fill="#555">18 s</text>
+<line x1="565.0" y1="160" x2="565.0" y2="166" stroke="#555"/><text x="565.0" y="180" text-anchor="middle" font-size="11" fill="#555">21 s</text>
+<line x1="640.0" y1="160" x2="640.0" y2="166" stroke="#555"/><text x="640.0" y="180" text-anchor="middle" font-size="11" fill="#555">24 s</text>
+<line x1="715.0" y1="160" x2="715.0" y2="166" stroke="#555"/><text x="715.0" y="180" text-anchor="middle" font-size="11" fill="#555">27 s</text>
+<line x1="790.0" y1="160" x2="790.0" y2="166" stroke="#555"/><text x="790.0" y="180" text-anchor="middle" font-size="11" fill="#555">30 s</text>
+<line x1="865.0" y1="160" x2="865.0" y2="166" stroke="#555"/><text x="865.0" y="180" text-anchor="middle" font-size="11" fill="#555">33 s</text>
+<text x="452.5" y="112" text-anchor="middle" fill="#222">speech region, 0-33 s</text>
+<line x1="315.0" y1="118" x2="315.0" y2="162" stroke="#222" stroke-width="2" stroke-dasharray="5,4"/>
+<line x1="590.0" y1="118" x2="590.0" y2="162" stroke="#222" stroke-width="2" stroke-dasharray="5,4"/>
+<text x="40" y="215" font-weight="bold" fill="#222">2. Where to look: around each ideal cut (dashed), 40% of a piece either side</text>
+<rect x="205.0" y="227" width="220.00000000000003" height="22" fill="#cfe0f5" stroke="#4a78b0"/>
+<text x="315.0" y="243" text-anchor="middle" font-size="12" fill="#1f3f66">ideal 11 s, search 6.6-15.4 s</text>
+<rect x="480.00000000000006" y="227" width="220.00000000000003" height="22" fill="#cfe0f5" stroke="#4a78b0"/>
+<text x="590.0" y="243" text-anchor="middle" font-size="12" fill="#1f3f66">ideal 22 s, search 17.6-26.4 s</text>
+<text x="40" y="267" font-size="12" fill="#555">Each piece must also stay 1-20 s long; if nothing is found here the search widens to everything that keeps that rule.</text>
+<text x="40" y="300" font-weight="bold" fill="#222">3. Candidate pauses (find_pauses): the VAD at 3 stricter settings + stretches below the quiet level</text>
+<rect x="40.0" y="314" width="825.0" height="30" fill="#f5f5f5" stroke="#bbb"/>
+<rect x="265.0" y="316" width="40.0" height="26" fill="#d9534f"/>
+<text x="285.0" y="362" text-anchor="middle" font-weight="bold" fill="#222">A</text>
+<rect x="357.5" y="316" width="15.0" height="26" fill="#f0ad4e"/>
+<text x="365.0" y="362" text-anchor="middle" font-weight="bold" fill="#222">B</text>
+<rect x="582.0" y="316" width="6.0" height="26" fill="#f0ad4e"/>
+<text x="585.0" y="362" text-anchor="middle" font-weight="bold" fill="#222">D</text>
+<rect x="605.0" y="316" width="25.0" height="26" fill="#d9534f"/>
+<text x="617.5" y="362" text-anchor="middle" font-weight="bold" fill="#222">C</text>
+<rect x="40" y="374" width="14" height="12" fill="#d9534f"/><text x="60" y="385" font-size="12" fill="#222">VAD pause</text>
+<rect x="150" y="374" width="14" height="12" fill="#f0ad4e"/><text x="170" y="385" font-size="12" fill="#222">low-energy stretch (widths exaggerated)</text>
+<text x="40" y="410" font-weight="bold" fill="#222">4. Score each candidate in the window (best_pause) and take the highest</text>
+<text x="40" y="430" font-size="12" fill="#222">score = min(pause ms, 600) / 600  -  0.8 x |distance from ideal| / 4.4 s  +  0.35 if VAD pause  -  1 if pause under 90 ms</text>
+<text x="60" y="454" fill="#222">cut 1</text><text x="120" y="454" font-weight="bold" fill="#222">A</text><text x="150" y="454" fill="#222">VAD, 400 ms at 9.8 s</text><text x="420" y="454" text-anchor="end" fill="#222">0.80</text><text x="440" y="454" font-weight="bold" fill="#2e7d32">chosen</text>
+<text x="60" y="474" fill="#222"></text><text x="120" y="474" font-weight="bold" fill="#222">B</text><text x="150" y="474" fill="#222">energy, 150 ms at 13.0 s</text><text x="420" y="474" text-anchor="end" fill="#222">-0.11</text><text x="440" y="474" font-weight="bold" fill="#2e7d32"></text>
+<text x="60" y="494" fill="#222">cut 2</text><text x="120" y="494" font-weight="bold" fill="#222">C</text><text x="150" y="494" fill="#222">VAD, 250 ms at 23.1 s</text><text x="420" y="494" text-anchor="end" fill="#222">0.57</text><text x="440" y="494" font-weight="bold" fill="#2e7d32">chosen</text>
+<text x="60" y="514" fill="#222"></text><text x="120" y="514" font-weight="bold" fill="#222">D</text><text x="150" y="514" fill="#222">energy, 60 ms at 21.8 s</text><text x="420" y="514" text-anchor="end" fill="#222">-0.94</text><text x="440" y="514" font-weight="bold" fill="#2e7d32"></text>
+<text x="500" y="454" font-weight="bold" fill="#222">Result: 3 spans</text>
+<text x="500" y="474" fill="#222">0-9.8 s, 9.8-23.1 s, 23.1-33 s</text>
+<text x="500" y="494" fill="#222">(9.8 s, 13.3 s, 9.9 s)</text>
+<text x="40" y="552" font-size="12" fill="#555">If no pause exists anywhere allowed, the cut goes at the quietest 5 ms frame nearest the ideal ("forced", inside speech).</text>
+<text x="40" y="570" font-size="12" fill="#555">If any cut was forced, the same is tried with fewer pieces (here 2 x 16.5 s), and the arrangement with fewest forced cuts wins.</text>
+</svg>

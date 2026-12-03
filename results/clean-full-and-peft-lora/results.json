@@ -1,0 +1,605 @@
+{
+ "model": "nvidia/stt_en_conformer_ctc_large",
+ "ned_max": 0.02,
+ "epochs_requested": 4,
+ "eval_at": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "budget_min_per_leg": 600.0,
+ "legs_requested": [
+  "full",
+  "lora"
+ ],
+ "lora": {
+  "impl": "peft",
+  "dim": 64,
+  "r": 32,
+  "alpha": 64,
+  "dropout": 0.05,
+  "scope": "encoder",
+  "lr": 0.001
+ },
+ "evals": [
+  {
+   "wer": 0.14175,
+   "errors": 4727,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.09565,
+    "errors": 1202,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "base",
+   "tag": "base",
+   "epoch": 0,
+   "minutes": 2.32
+  },
+  {
+   "wer": 0.14646,
+   "errors": 4884,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.08229,
+    "errors": 1034,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "full",
+   "tag": "epoch1",
+   "epoch": 1,
+   "minutes": 2.04
+  },
+  {
+   "wer": 0.11965,
+   "errors": 3990,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.06661,
+    "errors": 837,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "full",
+   "tag": "epoch2",
+   "epoch": 2,
+   "minutes": 2.04
+  },
+  {
+   "wer": 0.1141,
+   "errors": 3805,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.06,
+    "errors": 754,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "full",
+   "tag": "epoch3",
+   "epoch": 3,
+   "minutes": 2.03
+  },
+  {
+   "wer": 0.10732,
+   "errors": 3579,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.05618,
+    "errors": 706,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "full",
+   "tag": "epoch4",
+   "epoch": 4,
+   "minutes": 2.03
+  },
+  {
+   "wer": 0.10732,
+   "errors": 3579,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.05618,
+    "errors": 706,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "full",
+   "tag": "saved-best",
+   "epoch": 4,
+   "minutes": 1.99
+  },
+  {
+   "wer": 0.10492,
+   "errors": 3499,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.05396,
+    "errors": 678,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "full",
+   "tag": "avg-top3",
+   "epoch": 4,
+   "minutes": 1.97
+  },
+  {
+   "wer": 0.12714,
+   "errors": 4240,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.06979,
+    "errors": 877,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch1",
+   "epoch": 1,
+   "minutes": 2.23
+  },
+  {
+   "wer": 0.12016,
+   "errors": 4007,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.06693,
+    "errors": 841,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch2",
+   "epoch": 2,
+   "minutes": 2.22
+  },
+  {
+   "wer": 0.11656,
+   "errors": 3887,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.06016,
+    "errors": 756,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch3",
+   "epoch": 3,
+   "minutes": 2.22
+  },
+  {
+   "wer": 0.11581,
+   "errors": 3862,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.05841,
+    "errors": 734,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "epoch4",
+   "epoch": 4,
+   "minutes": 2.23
+  },
+  {
+   "wer": 0.11581,
+   "errors": 3862,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.05841,
+    "errors": 734,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "saved-best",
+   "epoch": 4,
+   "minutes": 1.99
+  },
+  {
+   "wer": 0.11242,
+   "errors": 3749,
+   "ref_words": 33348,
+   "utterances": 2176,
+   "clean_band": {
+    "wer": 0.05945,
+    "errors": 747,
+    "ref_words": 12566,
+    "utterances": 1209
+   },
+   "leg": "lora",
+   "tag": "avg-top3",
+   "epoch": 4,
+   "minutes": 1.98
+  }
+ ],
+ "nemo": "3.0.0",
+ "torch": "2.11.0+cu130",
+ "lhotse": "1.33.0",
+ "subset": {
+  "train": {
+   "spans": 11598,
+   "hours": 12.168
+  },
+  "dev": {
+   "spans": 525,
+   "hours": 0.594
+  },
+  "test": {
+   "spans": 2176,
+   "hours": 3.143
+  }
+ },
+ "wall_minutes": 218.6,
+ "val_wer_normalised": true,
+ "val_wer_hook": "editdistance",
+ "base_wer": 0.14175,
+ "bucketing": {
+  "failed": "'NoneType' object has no attribute 'global_step'"
+ },
+ "timing": {
+  "sec_per_step": 0.5,
+  "steps_per_epoch_full": 5799,
+  "projected_minutes_full": 193.3,
+  "flat_batch": 2,
+  "p90_clip_s": 7.7
+ },
+ "subsampled": null,
+ "epochs": [
+  {
+   "kind": "val",
+   "leg": "full",
+   "epoch": 1,
+   "epochs_total": 4,
+   "minutes": 20.61,
+   "global_step": 1450,
+   "val_wer": 0.093183,
+   "val_loss": 10.412372,
+   "train_loss": 5.489777,
+   "lr": 0.000294,
+   "best_val_wer": 0.093183,
+   "improved": true,
+   "delta_vs_prev": null,
+   "delta_vs_base": -0.050277,
+   "metrics": {
+    "train_loss": 5.489777,
+    "learning_rate": 0.000294,
+    "global_step": 1450.0,
+    "training_batch_wer": 0.148148,
+    "val_loss": 10.412372,
+    "val_wer": 0.093183
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2510.5/8157G free  /tmp 2510.5/8157G free  / 2510.5/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "full",
+   "epoch": 1,
+   "test_wer": 0.14937,
+   "val_wer": 0.093183,
+   "delta_vs_base": 0.00591
+  },
+  {
+   "kind": "val",
+   "leg": "full",
+   "epoch": 2,
+   "epochs_total": 4,
+   "minutes": 20.28,
+   "global_step": 2900,
+   "val_wer": 0.084115,
+   "val_loss": 9.444791,
+   "train_loss": 4.963466,
+   "lr": 0.000199,
+   "best_val_wer": 0.084115,
+   "improved": true,
+   "delta_vs_prev": -0.009068,
+   "delta_vs_base": -0.059345,
+   "metrics": {
+    "train_loss": 4.963466,
+    "learning_rate": 0.000199,
+    "global_step": 2900.0,
+    "training_batch_wer": 0.177419,
+    "val_loss": 9.444791,
+    "val_wer": 0.084115
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2510.1/8157G free  /tmp 2510.1/8157G free  / 2510.1/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "full",
+   "epoch": 2,
+   "test_wer": 0.12235,
+   "val_wer": 0.084115,
+   "delta_vs_base": -0.02111
+  },
+  {
+   "kind": "val",
+   "leg": "full",
+   "epoch": 3,
+   "epochs_total": 4,
+   "minutes": 20.28,
+   "global_step": 4350,
+   "val_wer": 0.071607,
+   "val_loss": 8.352586,
+   "train_loss": 4.835067,
+   "lr": 6.3e-05,
+   "best_val_wer": 0.071607,
+   "improved": true,
+   "delta_vs_prev": -0.012508,
+   "delta_vs_base": -0.071853,
+   "metrics": {
+    "train_loss": 4.835067,
+    "learning_rate": 6.3e-05,
+    "global_step": 4350.0,
+    "training_batch_wer": 0.145161,
+    "val_loss": 8.352586,
+    "val_wer": 0.071607
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2509.6/8157G free  /tmp 2509.6/8157G free  / 2509.6/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "full",
+   "epoch": 3,
+   "test_wer": 0.11698,
+   "val_wer": 0.071607,
+   "delta_vs_base": -0.02648
+  },
+  {
+   "kind": "val",
+   "leg": "full",
+   "epoch": 4,
+   "epochs_total": 4,
+   "minutes": 20.28,
+   "global_step": 5800,
+   "val_wer": 0.066135,
+   "val_loss": 9.299534,
+   "train_loss": 0.196764,
+   "lr": 1e-06,
+   "best_val_wer": 0.066135,
+   "improved": true,
+   "delta_vs_prev": -0.005472,
+   "delta_vs_base": -0.077325,
+   "metrics": {
+    "train_loss": 0.196764,
+    "learning_rate": 1e-06,
+    "global_step": 5800.0,
+    "training_batch_wer": 0.064516,
+    "val_loss": 9.299534,
+    "val_wer": 0.066135
+   },
+   "disk": "/kaggle/working 19.5/20G free  /kaggle/temp 2509.2/8157G free  /tmp 2509.2/8157G free  / 2509.2/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "full",
+   "epoch": 4,
+   "test_wer": 0.11079,
+   "val_wer": 0.066135,
+   "delta_vs_base": -0.03267
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 1,
+   "epochs_total": 4,
+   "minutes": 21.79,
+   "global_step": 1450,
+   "val_wer": 0.089275,
+   "val_loss": 9.780346,
+   "train_loss": 6.572016,
+   "lr": 0.00086,
+   "best_val_wer": 0.089275,
+   "improved": true,
+   "delta_vs_prev": null,
+   "delta_vs_base": -0.054185,
+   "metrics": {
+    "train_loss": 6.572016,
+    "learning_rate": 0.00086,
+    "global_step": 1450.0,
+    "training_batch_wer": 0.454545,
+    "val_loss": 9.780346,
+    "val_wer": 0.089275
+   },
+   "disk": "/kaggle/working 18.6/20G free  /kaggle/temp 2509.2/8157G free  /tmp 2509.2/8157G free  / 2509.2/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 1,
+   "test_wer": 0.13004,
+   "val_wer": 0.089275,
+   "delta_vs_base": -0.01342
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 2,
+   "epochs_total": 4,
+   "minutes": 21.68,
+   "global_step": 2900,
+   "val_wer": 0.082083,
+   "val_loss": 9.271259,
+   "train_loss": 5.71447,
+   "lr": 0.000506,
+   "best_val_wer": 0.082083,
+   "improved": true,
+   "delta_vs_prev": -0.007192,
+   "delta_vs_base": -0.061377,
+   "metrics": {
+    "train_loss": 5.71447,
+    "learning_rate": 0.000506,
+    "global_step": 2900.0,
+    "training_batch_wer": 0.129032,
+    "val_loss": 9.271259,
+    "val_wer": 0.082083
+   },
+   "disk": "/kaggle/working 18.6/20G free  /kaggle/temp 2508.7/8157G free  /tmp 2508.7/8157G free  / 2508.7/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 2,
+   "test_wer": 0.12343,
+   "val_wer": 0.082083,
+   "delta_vs_base": -0.02003
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 3,
+   "epochs_total": 4,
+   "minutes": 21.64,
+   "global_step": 4350,
+   "val_wer": 0.080988,
+   "val_loss": 10.051551,
+   "train_loss": 2.728608,
+   "lr": 0.000149,
+   "best_val_wer": 0.080988,
+   "improved": true,
+   "delta_vs_prev": -0.001095,
+   "delta_vs_base": -0.062472,
+   "metrics": {
+    "train_loss": 2.728608,
+    "learning_rate": 0.000149,
+    "global_step": 4350.0,
+    "training_batch_wer": 0.096774,
+    "val_loss": 10.051551,
+    "val_wer": 0.080988
+   },
+   "disk": "/kaggle/working 18.6/20G free  /kaggle/temp 2508.2/8157G free  /tmp 2508.2/8157G free  / 2508.2/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 3,
+   "test_wer": 0.1192,
+   "val_wer": 0.080988,
+   "delta_vs_base": -0.02426
+  },
+  {
+   "kind": "val",
+   "leg": "lora",
+   "epoch": 4,
+   "epochs_total": 4,
+   "minutes": 21.84,
+   "global_step": 5800,
+   "val_wer": 0.07833,
+   "val_loss": 10.635641,
+   "train_loss": 1.994419,
+   "lr": 1e-06,
+   "best_val_wer": 0.07833,
+   "improved": true,
+   "delta_vs_prev": -0.002658,
+   "delta_vs_base": -0.06513,
+   "metrics": {
+    "train_loss": 1.994419,
+    "learning_rate": 1e-06,
+    "global_step": 5800.0,
+    "training_batch_wer": 0.064516,
+    "val_loss": 10.635641,
+    "val_wer": 0.07833
+   },
+   "disk": "/kaggle/working 18.6/20G free  /kaggle/temp 2507.7/8157G free  /tmp 2507.7/8157G free  / 2507.7/8157G free"
+  },
+  {
+   "kind": "benchmark",
+   "leg": "lora",
+   "epoch": 4,
+   "test_wer": 0.11863,
+   "val_wer": 0.07833,
+   "delta_vs_base": -0.02483
+  }
+ ],
+ "epoch_minutes": {
+  "full": [
+   20.61,
+   20.28,
+   20.28,
+   20.28
+  ],
+  "lora": [
+   21.79,
+   21.68,
+   21.64,
+   21.84
+  ]
+ },
+ "legs": {
+  "full": {
+   "minutes": 90.0,
+   "checkpoint": "/kaggle/working/clean_run/run-full/model.nemo",
+   "lr": 0.0003,
+   "averaged": {
+    "n": 3,
+    "files": [
+     "epoch=3-val_wer=0.0661.ckpt",
+     "epoch=2-val_wer=0.0716.ckpt",
+     "epoch=1-val_wer=0.0841.ckpt"
+    ],
+    "val_wer": [
+     0.06614,
+     0.07161,
+     0.08412
+    ],
+    "path": "/kaggle/working/clean_run/run-full/model-avg.nemo"
+   }
+  },
+  "lora": {
+   "minutes": 96.3,
+   "checkpoint": "/kaggle/working/clean_run/run-lora/model.nemo",
+   "lr": 0.001,
+   "lora": {
+    "trainable": 9191424,
+    "total": 130692737,
+    "pct": 7.0328,
+    "modules": 326,
+    "impl": "peft",
+    "dim": null,
+    "targets": [
+     "linear1",
+     "linear2",
+     "linear_k",
+     "linear_out",
+     "linear_pos",
+     "linear_q",
+     "linear_v",
+     "out"
+    ]
+   },
+   "averaged": {
+    "n": 3,
+    "files": [
+     "epoch=3-val_wer=0.0783.ckpt",
+     "epoch=2-val_wer=0.0810.ckpt",
+     "epoch=1-val_wer=0.0821.ckpt"
+    ],
+    "val_wer": [
+     0.07833,
+     0.08099,
+     0.08208
+    ],
+    "path": "/kaggle/working/clean_run/run-lora/model-avg.nemo"
+   }
+  }
+ }
+}

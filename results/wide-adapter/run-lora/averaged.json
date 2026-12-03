@@ -1,0 +1,14 @@
+{
+ "n": 3,
+ "files": [
+  "epoch=2-val_wer=0.0814.ckpt",
+  "epoch=4-val_wer=0.0818.ckpt",
+  "epoch=3-val_wer=0.0824.ckpt"
+ ],
+ "val_wer": [
+  0.08141,
+  0.08182,
+  0.08237
+ ],
+ "path": "/kaggle/working/clean_run/run-lora/model-avg.nemo"
+}

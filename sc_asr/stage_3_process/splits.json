@@ -1,0 +1,64 @@
+{
+  "_README": [
+    "Train / dev / test assignment, declared as data so the guarantee can",
+    "be CHECKED rather than remembered.",
+    "",
+    "The unit is a CASE GROUP, not a hearing and never an utterance.",
+    "A hearing-level split still leaks: 14 of the 24 hearings belong to a",
+    "case heard across several days, and two days of one case share the",
+    "bench, the advocates, the party names and the statute sections recited",
+    "dozens of times. Different audio file, same everything else.",
+    "",
+    "The group key is the hearing_id PREFIX -- the court's own diary number",
+    "-- not the CSV's case_number column, which fails in both directions:",
+    "",
+    "  same case, two different number strings (would be SPLIT):",
+    "    296862017_2023-11-22  'Civil Appeal No.841/2018'",
+    "    296862017_2024-04-16  '29686 / 2017  C.A. No. 841/2018'",
+    "",
+    "  one number string, two different matters (would be GLUED):",
+    "    'Arbitration Case No. 25/2023' -> BHASKAR RAJU + IN RE: INTERPLAY",
+    "",
+    "`merge` fixes the one family the prefix still misses: the electoral",
+    "bonds matter runs under three prefixes, and 103822024's case number is",
+    "literally 'MA 486/2024 in W.P.(C) No. 880/2017', which IS 279352017's.",
+    "",
+    "WHAT THIS DOES NOT FIX, stated rather than implied: 51% of the test",
+    "speakers also appear in train. There is one Supreme Court -- the bench",
+    "and the Attorney General recur in nearly every hearing and cannot be",
+    "held out while leaving 76 h to train on. What IS held out is the bar:",
+    "49% of test speakers are advocates the model has never heard, which is",
+    "the realistic deployment condition."
+  ],
+
+  "merge": {
+    "103822024": "279352017",
+    "118052024": "279352017"
+  },
+
+  "exclude": {
+    "92872006_2024-01-30": "published transcript does not correspond to this audio: pivot coverage 0.7% against a 35% floor, so the hearing has hypotheses but no reference"
+  },
+
+  "dev": ["129962005", "202342022"],
+  "test": ["161132009", "296862017", "479282023"],
+
+  "_notes": [
+    "Everything not listed in dev or test is train. Listing the two small",
+    "sides rather than all thirteen groups means a newly added hearing",
+    "defaults to TRAIN, which is the safe direction: a mistake dilutes the",
+    "training set instead of silently contaminating the evaluation.",
+    "",
+    "dev is the larger of the two on purpose. It is consumed four times",
+    "over by the filter-threshold ablation; test is read once, at the end.",
+    "",
+    "test spans three unrelated cases so the headline number is not one",
+    "courtroom's acoustics.",
+    "",
+    "Hours, usable (excluding the hearing above):",
+    "  train  59.57 h  16 hearings   8 groups",
+    "  dev    10.98 h   3 hearings   2 groups",
+    "  test    6.17 h   4 hearings   3 groups",
+    "  total  76.72 h  23 hearings  13 groups"
+  ]
+}
