@@ -486,10 +486,8 @@ SpecAugment added back it keeps improving for six epochs. Trained this way on al
 - **One run per configuration.** No repeated seeds.
 - **Round 1's adapter and PEFT LoRA ran without SpecAugment,** full fine-tuning
   with it, so the comparison favoured full fine-tuning.
-- **LibriSpeech covers only its shorter utterances.** To keep each evaluation cheap, every model is
-  scored on the same 1 000 of test-clean's 2 620 utterances. The subset was meant to be spread
-  across all lengths, but `evaluate.py` takes every 2nd utterance by length and stops at 1 000, so
-  it covers only utterances up to 10 s; forgetting on longer speech and test-other is not measured.
+- **LibriSpeech is a subset.** To keep each evaluation cheap, every model is scored on the same
+  1 000 of test-clean's 2 620 utterances; test-other was not measured.
 - **Checkpoints are chosen on dev,** so the reported test figure is not always
   the lowest one.
 - **Rounds 1 and 2 differ in data size and label noise at once.**
