@@ -53,10 +53,31 @@ sc_asr/
   stage_4_train/                 run.sh (NeMo scripts), evaluate.py, compare_runs.py
 results/                         model-comparison/ (the 7 candidate models); per training run: results.json, epochs.jsonl, predictions/ (test set: base + a folder per model, a file
                                  per epoch), librispeech/ (base + each model's best and averaged checkpoint)
+tests/                           113 tests: textnorm, the NED gate, the anchoring invariants, the target rules, transcript parsing, the case-group split,
+                                 and a regression test that re-scores every run in results/ against this README
+tools/dry_run.py                 steps 2.1, 2.4, 2.5 and stage 3 on a synthetic hearing: no GPU, no downloads, no court data
+kaggle/                          three notebooks for Kaggle's free GPUs (verify on CPU, curate, train) and the session notes
 ```
 
 `compare_models.py` is the early candidate comparison (Whisper, Hima, BODHAN, Maya,
 Granite, Parakeet, Gnani) that chose the three models used in step 2.3 (results below).
+
+## Checking it without data or a GPU
+
+```bash
+pip install -e ".[dev]"
+python -m pytest -q                 # 113 tests, ~17 s
+python tools/dry_run.py             # steps 2.1, 2.4, 2.5 and stage 3 on a synthetic hearing
+python -m sc_asr.stage_4_train.compare_runs    # re-score every run in results/
+```
+
+`tests/test_published_results.py` re-derives every WER in this README from the per-span outputs in
+[`results/`](results/), so a published figure cannot drift without a test failing.
+`tools/dry_run.py` builds a fake hearing (transcript, speech spans, three models' hypotheses, a tone
+mp3) and runs the real curation and filtering code on it, ffmpeg clip cutting included; only the
+three steps that need model weights (segment, transcribe, train) are stubbed.
+
+To run it on Kaggle's free GPUs, see [`kaggle/`](kaggle/).
 
 ## Running it
 

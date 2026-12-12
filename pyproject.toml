@@ -29,6 +29,13 @@ asr = [
 train = [
     "nemo_toolkit[asr]",
 ]
+# The test suite and the dry run (CPU only).
+dev = [
+    "pytest",
+]
 
 [tool.setuptools.packages.find]
 include = ["sc_asr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

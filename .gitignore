@@ -6,6 +6,9 @@
 !/pyproject.toml
 !/sc_asr
 !/results
+!/tests
+!/tools
+!/kaggle
 
 __pycache__/
 *.egg-info/
