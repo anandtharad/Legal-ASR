@@ -28,7 +28,7 @@ The full write-up is the [report on Notion](https://app.notion.com/p/42bc30ca419
 
 ## Pipeline
 
-Four stages, each with a `run.sh` that runs it end to end and a README. Every
+Four stages and one experiment, each with a `run.sh` that runs it end to end and a README. Every
 step is also a script with `--help` that can run on its own, and every step skips
 work already done, so a stage can be re-run after a failure.
 
@@ -38,6 +38,7 @@ work already done, so a stage can be re-run after a failure.
 | [2. curate](sc_asr/stage_2_curate/) | parse transcripts; 16 kHz audio; speech spans (Silero VAD); transcribe with Whisper, Hima and BODHAN; align to the transcript; build each span's training text | `reference/`, `audio_16k/`, `spans/`, `hypothesis/`, `aligned/`, `targets/` |
 | [3. process](sc_asr/stage_3_process/) | keep spans with NED < 0.15 (test < 0.20), split by case, cut clips | `clips/`, `manifests/` |
 | [4. train](sc_asr/stage_4_train/) | NeMo adapter training and checkpoint averaging; test and LibriSpeech WER | `runs/` |
+| [5. speech LLM](sc_asr/stage_5_speech_llm/) (experiment) | audio injected into a frozen LLM at different layers, compared on the same test WER | `runs/speech_llm/` |
 
 ```
 sc_asr/

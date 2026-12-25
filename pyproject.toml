@@ -29,6 +29,12 @@ asr = [
 train = [
     "nemo_toolkit[asr]",
 ]
+# Stage 5 speech LLM (GPU). Qwen3.5 needs a recent transformers.
+speech_llm = [
+    "torch",
+    "transformers>=5.27",
+    "accelerate",
+]
 
 [tool.setuptools.packages.find]
 include = ["sc_asr*"]
