@@ -50,12 +50,17 @@ LibriSpeech test-clean, every fifth clip of stage 4's 1 000 (200 clips), scored 
 **Pilot of the layer comparison** on the same 200 clips, with a small LLM (Qwen3.5-0.8B), trained on CPU on 1.73 h of
 LibriSpeech dev-clean, 300 steps of 4 clips, one seed. Outputs: [`results/speech-llm-pilot/`](../../results/speech-llm-pilot/).
 
-| injection layer | dev loss at the end | WER |
-|---|---|---|
-| 0 | 4.239 | 1.294 |
-| 3 | 0.309 | **0.074** |
+| injection layer | steps | dev loss at the end | WER |
+|---|---|---|---|
+| 0 | 300 | 4.239 | 1.294 |
+| 0 | 1000 | 4.240 | 1.424 |
+| 3 | 300 | 0.309 | **0.074** |
+| 6 | 300 | 0.359 | 0.088 (+0.014 [+0.006, +0.022] against layer 3) |
 
-Layer 0 had not learnt to transcribe at all by then. That shows layer 3 learns from far less training; it does not show
-where layer 0 ends up with more, which is what the longer GPU sweep is for.
+Layer 0 did not learn to use the audio, and 3.3 times the steps did not help. Its code path works: given the true text
+states at layer 0 the LLM repeats the text (loss 0.033, layer 3: 0.031), and the bridge can memorise four clips there
+(loss under 0.001 in 120 steps; layer 3 needs about 30). So in this setup layer 0 is much harder to train. Only one
+learning rate was tried in the comparison, and only 1.73 h of speech, so this does not show that layer 0 cannot work.
+The interval covers the choice of clips, not a second training run.
 
 No court result yet: the sweep needs a GPU, and it has not been run on one.
