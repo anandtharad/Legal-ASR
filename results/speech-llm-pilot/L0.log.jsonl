@@ -1,0 +1,9 @@
+{"step": 37, "train_loss": 4.6938, "dev_ce": 4.5395, "minutes": 2.4}
+{"step": 74, "train_loss": 4.3899, "dev_ce": 4.3644, "minutes": 4.8}
+{"step": 111, "train_loss": 4.3286, "dev_ce": 4.3489, "minutes": 7.2}
+{"step": 148, "train_loss": 4.3855, "dev_ce": 4.2965, "minutes": 10.0}
+{"step": 185, "train_loss": 4.248, "dev_ce": 4.2873, "minutes": 12.1}
+{"step": 222, "train_loss": 4.4, "dev_ce": 4.2768, "minutes": 14.1}
+{"step": 259, "train_loss": 4.343, "dev_ce": 4.2444, "minutes": 16.9}
+{"step": 296, "train_loss": 4.1443, "dev_ce": 4.2421, "minutes": 20.0}
+{"step": 300, "train_loss": 4.2881, "dev_ce": 4.2391, "minutes": 20.9}

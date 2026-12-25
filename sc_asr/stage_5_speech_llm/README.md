@@ -47,4 +47,15 @@ LibriSpeech test-clean, every fifth clip of stage 4's 1 000 (200 clips), scored 
 | Conformer-CTC large, final court adapter | 0.0284 |
 | L3Voice-4B as released (layer 3) | 0.0475 |
 
+**Pilot of the layer comparison** on the same 200 clips, with a small LLM (Qwen3.5-0.8B), trained on CPU on 1.73 h of
+LibriSpeech dev-clean, 300 steps of 4 clips, one seed. Outputs: [`results/speech-llm-pilot/`](../../results/speech-llm-pilot/).
+
+| injection layer | dev loss at the end | WER |
+|---|---|---|
+| 0 | 4.239 | 1.294 |
+| 3 | 0.309 | **0.074** |
+
+Layer 0 had not learnt to transcribe at all by then. That shows layer 3 learns from far less training; it does not show
+where layer 0 ends up with more, which is what the longer GPU sweep is for.
+
 No court result yet: the sweep needs a GPU, and it has not been run on one.
