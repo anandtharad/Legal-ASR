@@ -72,13 +72,20 @@ for g in $(seq 0 $((GPUS - 1))); do train_every "$g" & PIDS="$PIDS $!"; done
 for p in $PIDS; do wait "$p"; done
 
 echo "== 4/4 evaluate"
-CKPTS=""
-for l in $LAYERS; do
-    CKPTS="$CKPTS $OUT/L$l.pt"
-    if [ "${RIDGE:-0}" != 0 ]; then CKPTS="$CKPTS $OUT/ridge_L$l.pt"; fi
-done
+score() {    # score <gpu> <set>: this GPU's share of the layers
+    local i=0 l ckpts=""
+    for l in $LAYERS; do
+        if [ $((i++ % GPUS)) != "$1" ]; then continue; fi
+        ckpts="$ckpts $OUT/L$l.pt"
+        if [ "${RIDGE:-0}" != 0 ]; then ckpts="$ckpts $OUT/ridge_L$l.pt"; fi
+    done
+    if [ -z "$ckpts" ]; then return 0; fi
+    CUDA_VISIBLE_DEVICES="$1" $RUN.evaluate "$FEATURES/$2" $ckpts --out "$OUT/predictions"
+}
 for s in $SETS; do
-    $RUN.evaluate "$FEATURES/$s" $CKPTS --out "$OUT/predictions"
+    PIDS=""
+    for g in $(seq 0 $((GPUS - 1))); do score "$g" "$s" & PIDS="$PIDS $!"; done
+    for p in $PIDS; do wait "$p"; done
     echo; echo "$s"
     $RUN.compare_layers "$OUT/predictions/$s" --baseline "L${LAYERS%% *}"
 done
