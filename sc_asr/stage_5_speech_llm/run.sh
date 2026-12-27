@@ -57,6 +57,13 @@ $RUN.fit_ridge "$TRAIN" "$FEATURES/dev" "$OUT" --layers $LAYERS --llm "$LLM"
 
 GPUS="$(python -c 'import torch; print(max(1, torch.cuda.device_count()))')"
 echo "== 3/4 train the bridge for each layer ($STEPS steps, $GPUS at a time)"
+# Processes that load the LLM at the same time clash in sigstore's shared folders (FileExistsError on root.json), so
+# each GPU gets its own. The Hugging Face cache stays shared: the model is downloaded once.
+export HF_HOME="${HF_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/huggingface}"
+own_folders() {    # own_folders <gpu>
+    export XDG_DATA_HOME="${TMPDIR:-/tmp}/speech_llm_gpu$1/data" XDG_CACHE_HOME="${TMPDIR:-/tmp}/speech_llm_gpu$1/cache"
+    mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME"
+}
 train_every() {    # train_every <gpu>: this GPU's share of the layers, one after another
     local i=0 l
     for l in $LAYERS; do
@@ -68,7 +75,7 @@ train_every() {    # train_every <gpu>: this GPU's share of the layers, one afte
     done
 }
 PIDS=""
-for g in $(seq 0 $((GPUS - 1))); do train_every "$g" & PIDS="$PIDS $!"; done
+for g in $(seq 0 $((GPUS - 1))); do (own_folders "$g"; train_every "$g") & PIDS="$PIDS $!"; done
 for p in $PIDS; do wait "$p"; done
 
 echo "== 4/4 evaluate"
@@ -84,7 +91,7 @@ score() {    # score <gpu> <set>: this GPU's share of the layers
 }
 for s in $SETS; do
     PIDS=""
-    for g in $(seq 0 $((GPUS - 1))); do score "$g" "$s" & PIDS="$PIDS $!"; done
+    for g in $(seq 0 $((GPUS - 1))); do (own_folders "$g"; score "$g" "$s") & PIDS="$PIDS $!"; done
     for p in $PIDS; do wait "$p"; done
     echo; echo "$s"
     $RUN.compare_layers "$OUT/predictions/$s" --baseline "L${LAYERS%% *}"
